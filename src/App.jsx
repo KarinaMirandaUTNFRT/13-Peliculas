@@ -6,7 +6,7 @@ function App() {
   return (
     <>
       <Navbar></Navbar>
-      <main className="grow">
+      <main className="grow container mx-auto my-4 ">
         <FormMovie></FormMovie>
       </main>
       <Footer></Footer>
