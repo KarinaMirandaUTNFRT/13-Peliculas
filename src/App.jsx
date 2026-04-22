@@ -4,14 +4,14 @@ import Navbar from "./components/Navbar";
 
 function App() {
   return (
-  <>
+    <>
       <Navbar></Navbar>
-      <main>
+      <main className="grow">
         <FormMovie></FormMovie>
       </main>
       <Footer></Footer>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
