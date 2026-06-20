@@ -1,13 +1,32 @@
+import { useState } from "react";
 import GridMovie from "./GridMovie";
-
+import { useForm } from "react-hook-form"
 const FormMovie = () => {
+  const[peliculas, setPeliculas]=useState([])
+const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm()
+  const crearPelicula = (data)=>{
+    console.log(data)
+  }
   return (
     <section>
-      <form  className="border border-slate-300 dark:border-slate-700 p-8 rounded-lg bg-white dark:bg-slate-800 transition-colors">
+      <form  className="border border-slate-300 dark:border-slate-700 p-8 rounded-lg bg-slate-600 dark:bg-slate-800 transition-colors"
+      onSubmit={handleSubmit(crearPelicula)}
+      >
         <div className="mb-4">
           <label className="block mb-1 font-semibold text-slate-700 dark:text-slate-200">Nombre película</label>
-          <input type="text" placeholder="Ej: Titanic" name="nombrePelicula"  className="w-full border border-slate-300 dark:border-slate-600 rounded p-2 dark:bg-slate-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/80"/>
-          <p className="text-sm text-red-600 mt-2">Un error posible</p>
+          <input type="text" placeholder="Ej: Titanic" name="nombrePelicula"  className="w-full border border-slate-300 dark:border-slate-600 rounded p-2 dark:bg-slate-700 dark:text-black focus:outline-none focus:ring-2 focus:ring-blue-500/80"
+          {...register("nombrePelicula", { 
+            required:'El nombre de la pelicula es obligatorio' , 
+            minLength:{
+            value: 2,
+            message:'El nombre debe contener como minimo 2 caracteres'
+          }
+        })}/>
+          <p className="text-sm text-red-600 mt-2">{errors.nombrePelicula?.message}</p>
         </div>
         <div>
           <label className="block mb-1 font-semibold text-slate-700 dark:text-slate-200">Descripción</label>
@@ -16,8 +35,15 @@ const FormMovie = () => {
             placeholder="Resumen de la trama..."
             name="descripcion"
             className="w-full border border-slate-300 dark:border-slate-600 rounded p-2 dark:bg-slate-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/80"
+          {...register("descripcion", { 
+            required:'La descripcion es obligatoria' , 
+            minLength:{
+            value: 10,
+            message:'La descripcion debe contener al menos 10 caracteres'
+          }
+          })}
           />
-          <p className="text-sm text-red-600 mt-2">Un error posible</p>
+          <p className="text-sm text-red-600 mt-2">{errors.descripcion?.message}</p>
         </div>
 
         {/* Campo: Categoría */}
